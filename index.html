@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinku Churi Bhandar - Premium Hair Assessment</title>
+<style>
+*{box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:linear-gradient(135deg,#f7f3ea,#eef7ef);
+padding:20px;
+}
+.container{
+max-width:800px;
+margin:auto;
+}
+.hero,.card,.result,.advanced{
+background:white;
+border-radius:20px;
+padding:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+.hero h1{margin:0;color:#1f5e3b}
+.hero p{color:#555}
+.badge{
+display:inline-block;
+padding:8px 14px;
+border-radius:30px;
+background:#eaf6ed;
+color:#1f5e3b;
+margin:4px;
+font-size:14px;
+}
+select,input,button{
+width:100%;
+padding:14px;
+margin:8px 0;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:16px;
+}
+button{
+background:#1f5e3b;
+color:white;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{opacity:.95}
+.progress{
+height:10px;
+background:#eee;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:15px;
+}
+.progress-fill{
+height:100%;
+width:100%;
+background:#1f5e3b;
+}
+.result,.advanced{display:none}
+.coupon{
+background:#fff7d6;
+border:2px dashed #c59d00;
+padding:15px;
+border-radius:12px;
+text-align:center;
+margin-top:10px;
+}
+.fade{
+animation:fadeUp .5s ease;
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<h1>✨ Rinku Churi Bhandar</h1>
+<p>Find the right hair care products for your hair type in under 1 minute.</p>
+<span class="badge">Personalized Recommendations</span>
+<span class="badge">Budget Friendly</span>
+<span class="badge">Exclusive Discounts</span>
+</div>
+
+<div class="card">
+<div class="progress"><div class="progress-fill"></div></div>
+
+<form id="assessmentForm">
+<input type="text" placeholder="Your Name" required>
+
+<select required>
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Prefer not to say</option>
+</select>
+
+<select required>
+<option value="">Age</option>
+<option>Under 18</option>
+<option>18–25</option>
+<option>26–40</option>
+<option>41+</option>
+</select>
+
+<select id="concern" required>
+<option value="">Main Hair Concern</option>
+<option>Hair Fall</option>
+<option>Hair Growth</option>
+<option>Dry Hair</option>
+<option>Oily Hair</option>
+</select>
+
+<select id="preference" required>
+<option value="">Product Preference</option>
+<option>Oil Only</option>
+<option>Serum Only</option>
+<option>Oil + Serum Combo</option>
+<option>Show All Suitable Options</option>
+</select>
+
+<select id="budget" required>
+<option value="">Budget</option>
+<option>Below ₹300</option>
+<option>₹300–₹600</option>
+<option>₹600–₹1000</option>
+<option>Above ₹1000</option>
+</select>
+
+<button type="submit">🔍 Get My Recommendation</button>
+</form>
+</div>
+
+<div id="result" class="result"></div>
+<div id="advanced" class="advanced"></div>
+
+</div>
+
+<script>
+const recs={
+"Hair Fall":{"Below ₹300":["Dabur Amla Oil","Livon Hair Serum"],"₹300–₹600":["Deewal Rosemary Oil","Streax Hair Serum"],"₹600–₹1000":["Indulekha Oil","Loreal Hair Serum"],"Above ₹1000":["Indulekha Oil","Pure Roots Hair Serum"]},
+"Hair Growth":{"Below ₹300":["Deewal Moringa Oil","Livon Hair Serum"],"₹300–₹600":["Deewal Rosemary Oil","Streax Hair Serum"],"₹600–₹1000":["Indulekha Oil","Loreal Hair Serum"],"Above ₹1000":["Indulekha Oil","Pure Roots Hair Serum"]},
+"Dry Hair":{"Below ₹300":["Parachute Jasmine Oil","Livon Hair Serum"],"₹300–₹600":["Dabur Coconut Oil","Streax Hair Serum"],"₹600–₹1000":["Indulekha Oil","Tresemme Hair Serum"],"Above ₹1000":["Indulekha Oil","Pure Roots Hair Serum"]},
+"Oily Hair":{"Below ₹300":["Deewal Bhringraj Oil","Livon Hair Serum"],"₹300–₹600":["Deewal Rosemary Oil","Streax Hair Serum"],"₹600–₹1000":["Indulekha Oil","Loreal Hair Serum"],"Above ₹1000":["Indulekha Oil","Pure Roots Hair Serum"]}
+};
+
+let oil="",serum="";
+
+document.getElementById("assessmentForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const concern=document.getElementById("concern").value;
+const budget=document.getElementById("budget").value;
+const pref=document.getElementById("preference").value;
+
+[oil,serum]=recs[concern][budget];
+
+const result=document.getElementById("result");
+const advanced=document.getElementById("advanced");
+
+result.className="result fade";
+advanced.style.display="none";
+result.style.display="block";
+
+if(pref==="Oil Only"){
+result.innerHTML=`<h2>🌿 Recommended Product</h2>
+<p><strong>${oil}</strong></p>
+<p>Suitable for your selected concern and budget.</p>
+<button id="advBtn">⭐ View Advanced Recommendation</button>`;
+}
+else if(pref==="Serum Only"){
+result.innerHTML=`<h2>✨ Recommended Product</h2>
+<p><strong>${serum}</strong></p>
+<p>Suitable for your selected concern and budget.</p>
+<button id="advBtn">⭐ View Advanced Recommendation</button>`;
+}
+else if(pref==="Oil + Serum Combo"){
+result.innerHTML=`<h2>⭐ Complete Hair Care Routine</h2>
+<p>✅ ${oil}</p>
+<p>✅ ${serum}</p>
+<div class="coupon"><h3>HAIR100</h3>Save ₹100 on this routine</div>`;
+return;
+}else{
+result.innerHTML=`<h2>🔎 Suitable Products</h2>
+<p>🌿 Oil: ${oil}</p>
+<p>✨ Serum: ${serum}</p>
+<button id="advBtn">⭐ View Advanced Recommendation</button>`;
+}
+
+const btn=document.getElementById("advBtn");
+if(btn){btn.addEventListener("click",showAdvanced);}
+});
+
+function showAdvanced(){
+const advanced=document.getElementById("advanced");
+advanced.style.display="block";
+advanced.className="advanced fade";
+advanced.innerHTML=`
+<h2>⭐ Advanced Recommendation</h2>
+<p>✅ ${oil}</p>
+<p>✅ ${serum}</p>
+<div class="coupon">
+<h3>🎁 Coupon Code: HAIR100</h3>
+<p>Save ₹100 when purchasing the complete routine.</p>
+</div>
+<p><strong>People with similar concerns also choose:</strong></p>
+<ul>
+<li>Indulekha Oil</li>
+<li>Pure Roots Hair Serum</li>
+</ul>`;
+}
+</script>
+</body>
+</html>
